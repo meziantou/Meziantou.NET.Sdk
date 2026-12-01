@@ -149,7 +149,7 @@ A switch explicitly set by the project is left untouched.
 
 ## Shared HttpClient
 
-The SDK can add an internal `Meziantou.NET.Sdk.SharedHttpClient` class to C# projects. It exposes shared `HttpClient` instances that recycle the pooled connections every minute, decompress the responses automatically, and retry the failed requests (network errors, timeouts, `408`, `429` and `5xx` responses) up to 5 times, honoring the `Retry-After` header:
+The SDK can add an internal `Meziantou.NET.Sdk.SharedHttpClient` class to C# projects. It exposes shared `HttpClient` instances that recycle the pooled connections every minute, decompress the responses automatically, and retry the failed requests (network errors, timeouts, `408`, `429` and `5xx` responses) up to 5 times, honoring the `Retry-After` header. When a redirection was followed, a retry starts again from the original URL, unless the redirection changed the method of the request (such as `POST` to `GET`):
 
 | Member | Description |
 | --- | --- |

@@ -79,6 +79,10 @@ internal static partial class SharedHttpClient
         {
             const int MaxRetries = 5;
             var defaultDelay = global::System.TimeSpan.FromMilliseconds(200);
+            var requestUri = request.RequestUri;
+            var method = request.Method;
+            var authorization = request.Headers.Authorization;
+            var proxyAuthorization = request.Headers.ProxyAuthorization;
             for (var i = 1; ; i++, defaultDelay += defaultDelay)
             {
                 global::System.TimeSpan? delayHint = null;
@@ -121,6 +125,17 @@ internal static partial class SharedHttpClient
                 }
 
                 await global::System.Threading.Tasks.Task.Delay(delayHint is { } someDelay && someDelay > global::System.TimeSpan.Zero ? someDelay : defaultDelay, cancellationToken).ConfigureAwait(false);
+
+                // Following a redirection changes the URL of the request and removes its authorization headers. The URL of
+                // a redirection can be short-lived, so send the next attempt to the original URL instead. When the
+                // redirection changed the method (POST to GET), the server already processed the original request, so
+                // only the redirected request is sent again.
+                if (request.RequestUri != requestUri && request.Method == method)
+                {
+                    request.RequestUri = requestUri;
+                    request.Headers.Authorization = authorization;
+                    request.Headers.ProxyAuthorization = proxyAuthorization;
+                }
 
                 static bool IsLastAttempt(int i) => i >= MaxRetries;
             }
