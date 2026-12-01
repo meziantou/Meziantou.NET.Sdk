@@ -318,6 +318,64 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     }
 
     [Fact]
+    public async Task SharedHttpClient_RetriesFromTheOriginalUrlAfterARedirection()
+    {
+        await using var project = CreateProjectBuilder();
+        project.AddCsprojFile(properties: [("IncludeSharedHttpClient", "true")]);
+        project.AddFile("Program.cs", """
+            using System.Net;
+            using System.Net.Http.Headers;
+            using System.Net.Sockets;
+            using System.Text;
+
+            var requests = new List<string>();
+            using var listener = new TcpListener(IPAddress.Loopback, 0);
+            listener.Start();
+            var baseUri = new Uri("http://127.0.0.1:" + ((IPEndPoint)listener.LocalEndpoint).Port + "/");
+            _ = Task.Run(async () =>
+            {
+                while (true)
+                {
+                    using var client = await listener.AcceptTcpClientAsync();
+                    using var stream = client.GetStream();
+                    using var reader = new StreamReader(stream, Encoding.ASCII, leaveOpen: true);
+                    var requestLine = (await reader.ReadLineAsync() ?? "").Replace(" HTTP/1.1", "", StringComparison.Ordinal);
+                    var authorization = "";
+                    while (await reader.ReadLineAsync() is { Length: > 0 } header)
+                    {
+                        if (header.StartsWith("Authorization:", StringComparison.OrdinalIgnoreCase))
+                        {
+                            authorization = " +auth";
+                        }
+                    }
+
+                    requests.Add(requestLine + authorization);
+
+                    // Only the first storage URL is rejected with the status code GitHub uses for an expired token
+                    var response = requestLine.Contains("/storage", StringComparison.Ordinal)
+                        ? requests.Count is 2 ? "618 jwt:expired" : "200 OK"
+                        : "302 Found\r\nLocation: /storage?token=" + requests.Count;
+                    await stream.WriteAsync(Encoding.ASCII.GetBytes("HTTP/1.1 " + response + "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"));
+                }
+            });
+
+            foreach (var method in new[] { HttpMethod.Get, HttpMethod.Post })
+            {
+                requests.Clear();
+                using var request = new HttpRequestMessage(method, new Uri(baseUri, "asset"));
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "token");
+                using var response = await SharedHttpClient.InstanceWithAutoRedirect.SendAsync(request);
+                Console.WriteLine(method + "=" + (int)response.StatusCode + " [" + string.Join(", ", requests) + "]");
+            }
+            """);
+        var data = await project.RunAndGetOutput();
+
+        Assert.Equal(0, data.ExitCode);
+        Assert.True(data.OutputContains("GET=200 [GET /asset +auth, GET /storage?token=1, GET /asset +auth, GET /storage?token=3]", StringComparison.Ordinal));
+        Assert.True(data.OutputContains("POST=200 [POST /asset +auth, GET /storage?token=1, GET /storage?token=1]", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task SharedHttpClient_IsPartial()
     {
         await using var project = CreateProjectBuilder();
