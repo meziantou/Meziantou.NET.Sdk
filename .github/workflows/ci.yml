@@ -162,14 +162,12 @@ jobs:
         if: ${{ steps.has_changes.outputs.has_changes == 'true' }}
         env:
           NuGetApiKey: ${{steps.login.outputs.NUGET_API_KEY}}
-          FeedzApiKey: ${{ secrets.FEEDZ_APIKEY }}
         run: |
           Write-Host "Current ref: $env:GITHUB_REF"
           Write-Host "Searching nupkg in folder: ${{ env.NUGET_DIRECTORY }}"
           $files = Get-ChildItem "${{ env.NUGET_DIRECTORY }}/*" -Recurse -Include *.nupkg
           foreach ($file in $files) {
               Write-Host "Pushing NuGet package: $($file.FullName)"
-              & dotnet nuget push "$($file.FullName)" --api-key "$env:FeedzApiKey" --source https://f.feedz.io/meziantou/meziantou-dotnet-codingstandard/nuget/index.json --force-english-output --skip-duplicate
               if ($env:GITHUB_REF -eq 'refs/heads/main')
               {
                   & dotnet nuget push "$($file.FullName)" --api-key "$env:NuGetApiKey" --source https://api.nuget.org/v3/index.json --force-english-output --skip-duplicate
