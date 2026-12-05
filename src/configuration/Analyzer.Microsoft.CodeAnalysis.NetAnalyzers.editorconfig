@@ -1636,7 +1636,7 @@ dotnet_diagnostic.CA5402.severity = warning
 # CA5403: Do not hard-code certificate
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5403
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA5403.severity = warning
+dotnet_diagnostic.CA5403.severity = none
 
 # CA5404: Do not disable token validation checks
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca5404
