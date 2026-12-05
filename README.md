@@ -105,7 +105,7 @@ Set these properties in your project file or a directory-level props file. Unles
 | `RollForward` | `LatestMajor` | Applied for non-test projects when unset. |
 | `SuppressNETCoreSdkPreviewMessage` | `true` | Suppresses preview SDK message. |
 | `PublishRepositoryUrl` | `true` | Publishes repository URL in packages. |
-| `DebugType` | `embedded` | Embeds PDBs in the output. |
+| `DebugType` | `embedded` | Embeds PDBs in the output. To override it (e.g. `portable` to produce a `.snupkg`), set it in the project file or `Directory.Build.props`, not in `Directory.Build.targets`, which is imported too late to change the produced symbols. |
 | `EmbedUntrackedSources` | `true` | Embeds untracked sources in PDBs. |
 | `ImplicitUsings` | `enable` | Enables implicit global usings. |
 | `Nullable` | `enable` | Enables nullable reference types. |

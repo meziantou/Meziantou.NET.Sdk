@@ -1859,6 +1859,60 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
         Assert.Contains(outputFiles, f => f.EndsWith(".xml", StringComparison.Ordinal));
     }
 
+    // Directory.Build.targets is not supported: it is imported after Microsoft.Common.CurrentVersion.targets computes
+    // _DebugSymbolsProduced from DebugType, so setting DebugType there has no effect on the produced symbols.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task DebugType_CanBeOverriddenFromDirectoryBuildProps_ToProduceSymbolPackage(bool multiTargeting)
+    {
+        string[] targetFrameworks = multiTargeting ? ["net10.0", "netstandard2.0"] : ["net10.0"];
+
+        await using var project = CreateProjectBuilder();
+        project.AddDirectoryBuildPropsFile("""
+            <PropertyGroup>
+              <DebugType>portable</DebugType>
+              <IncludeSymbols>true</IncludeSymbols>
+              <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+            </PropertyGroup>
+            """);
+        project.AddCsprojFile(properties:
+        [
+            ("OutputType", "Library"),
+            (multiTargeting ? "TargetFrameworks" : "TargetFramework", string.Join(';', targetFrameworks)),
+        ]);
+
+        // Build the target frameworks sequentially, so the inner builds don't write the SARIF file concurrently
+        var data = await project.PackAndGetOutput(["--configuration", "Release", "-maxCpuCount:1"]);
+        Assert.Equal(0, data.ExitCode);
+
+        var files = Directory.GetFiles(project.RootFolder / "bin" / "Release");
+        var nupkg = Assert.Single(files, f => f.EndsWith(".nupkg", StringComparison.OrdinalIgnoreCase));
+        var snupkg = Assert.Single(files, f => f.EndsWith(".snupkg", StringComparison.OrdinalIgnoreCase));
+
+        var extractedPackagePath = project.RootFolder / "extracted";
+        ZipFile.ExtractToDirectory(nupkg, extractedPackagePath);
+        var extractedSymbolPackagePath = project.RootFolder / "extracted-symbols";
+        ZipFile.ExtractToDirectory(snupkg, extractedSymbolPackagePath);
+
+        foreach (var targetFramework in targetFrameworks)
+        {
+            var packageFiles = Directory.GetFiles(extractedPackagePath / "lib" / targetFramework);
+            Assert.DoesNotContain(packageFiles, f => f.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase));
+            var dllPath = Assert.Single(packageFiles, f => f.EndsWith(".dll", StringComparison.OrdinalIgnoreCase));
+            await using (var stream = File.OpenRead(dllPath))
+            {
+                using var peReader = new PEReader(stream);
+                var debug = peReader.ReadDebugDirectory();
+                Assert.DoesNotContain(debug, entry => entry.Type == DebugDirectoryEntryType.EmbeddedPortablePdb);
+                Assert.Contains(debug, entry => entry.Type == DebugDirectoryEntryType.CodeView);
+            }
+
+            var symbolFiles = Directory.GetFiles(extractedSymbolPackagePath / "lib" / targetFramework);
+            Assert.Single(symbolFiles, f => f.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
     [Fact]
     public async Task PackageShouldContainsXmlDocumentation()
     {
