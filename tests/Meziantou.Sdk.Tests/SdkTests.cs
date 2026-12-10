@@ -22,16 +22,16 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     // note: don't simplify names as they are used in the Renovate regex
     private static readonly NuGetReference[] XUnit3References =
     [
-        new NuGetReference("xunit.v3", "4.0.0"),
+        new NuGetReference("xunit.v3", "4.0.4"),
     ];
     private static readonly NuGetReference[] XUnit3MTP2References =
     [
-        new NuGetReference("xunit.v3.mtp-v2", "4.0.0"),
-        new NuGetReference("xunit.runner.visualstudio", "4.0.0"),
+        new NuGetReference("xunit.v3.mtp-v2", "4.0.4"),
+        new NuGetReference("xunit.runner.visualstudio", "4.0.2"),
     ];
     private static readonly NuGetReference[] XUnit3AotMTP2References =
     [
-        new NuGetReference("xunit.v3.aot.mtp-v2", "4.0.0"),
+        new NuGetReference("xunit.v3.aot.mtp-v2", "4.0.4"),
     ];
     private static readonly NuGetReference[] CsWin32References =
     [
