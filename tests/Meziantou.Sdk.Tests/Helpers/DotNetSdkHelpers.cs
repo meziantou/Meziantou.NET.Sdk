@@ -11,8 +11,8 @@ namespace Meziantou.Sdk.Tests.Helpers;
 
 public static class DotNetSdkHelpers
 {
-    private const string Net10SdkVersion = "10.0.404";
-    private const string Net11SdkVersion = "11.0.100";
+    private const string Net10SdkVersion = "10.0.405";
+    private const string Net11SdkVersion = "11.0.101";
 
     private static readonly ConcurrentDictionary<NetSdkVersion, FullPath> Values = new();
     private static readonly KeyedAsyncLock<NetSdkVersion> KeyedAsyncLock = new();
