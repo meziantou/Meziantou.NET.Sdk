@@ -27,7 +27,8 @@ dotnet_diagnostic.CA1002.severity = warning
 # CA1003: Use generic event handler instances
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1003
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA1003.severity = warning
+# Duplicate of MA0046 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1003.severity = none
 
 # CA1005: Avoid excessive parameters on generic types
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1005
@@ -47,7 +48,8 @@ dotnet_diagnostic.CA1010.severity = warning
 # CA1012: Abstract types should not have public constructors
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1012
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA1012.severity = warning
+# Duplicate of MA0017 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1012.severity = none
 
 # CA1014: Mark assemblies with CLSCompliant
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1014
@@ -132,7 +134,8 @@ dotnet_diagnostic.CA1040.severity = warning
 # CA1041: Provide ObsoleteAttribute message
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1041
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA1041.severity = warning
+# Duplicate of MA0070 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1041.severity = none
 
 # CA1043: Use Integral Or String Argument For Indexers
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1043
@@ -162,7 +165,8 @@ dotnet_diagnostic.CA1047.severity = warning
 # CA1050: Declare types in namespaces
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1050
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA1050.severity = warning
+# Duplicate of MA0047 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1050.severity = none
 
 # CA1051: Do not declare visible instance fields
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1051
@@ -172,7 +176,8 @@ dotnet_diagnostic.CA1051.severity = warning
 # CA1052: Static holder types should be Static or NotInheritable
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1052
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA1052.severity = warning
+# Duplicate of MA0036 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1052.severity = none
 
 # CA1054: URI-like parameters should not be strings
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1054
@@ -232,7 +237,8 @@ dotnet_diagnostic.CA1066.severity = warning
 # CA1067: Override Object.Equals(object) when implementing IEquatable<T>
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1067
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA1067.severity = warning
+# Duplicate of MA0095 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1067.severity = none
 
 # CA1068: CancellationToken parameters must come last
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1068
@@ -878,7 +884,8 @@ dotnet_diagnostic.CA2015.severity = warning
 # CA2016: Forward the 'CancellationToken' parameter to methods
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2016
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA2016.severity = warning
+# Duplicate of MA0040 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2016.severity = none
 
 # CA2017: Parameter count mismatch
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2017
@@ -964,7 +971,8 @@ dotnet_diagnostic.CA2153.severity = warning
 # CA2200: Rethrow to preserve stack details
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200
 # Enabled: True, Severity: warning
-dotnet_diagnostic.CA2200.severity = warning
+# Duplicate of MA0027 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2200.severity = none
 
 # CA2201: Do not raise reserved exception types
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2201
@@ -984,7 +992,8 @@ dotnet_diagnostic.CA2208.severity = none
 # CA2211: Non-constant fields should not be visible
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2211
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA2211.severity = warning
+# Duplicate of MA0069 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2211.severity = none
 
 # CA2213: Disposable fields should be disposed
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2213
@@ -994,7 +1003,8 @@ dotnet_diagnostic.CA2213.severity = warning
 # CA2214: Do not call overridable methods in constructors
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2214
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA2214.severity = warning
+# Duplicate of MA0056 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2214.severity = none
 
 # CA2215: Dispose methods should call base class dispose
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2215
@@ -1019,7 +1029,8 @@ dotnet_diagnostic.CA2218.severity = warning
 # CA2219: Do not raise exceptions in finally clauses
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2219
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA2219.severity = warning
+# Duplicate of MA0072 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2219.severity = none
 
 # CA2224: Override Equals on overloading operator equals
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2224
@@ -1069,7 +1080,8 @@ dotnet_diagnostic.CA2241.severity = warning
 # CA2242: Test for NaN correctly
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2242
 # Enabled: True, Severity: suggestion
-dotnet_diagnostic.CA2242.severity = warning
+# Duplicate of MA0082 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2242.severity = none
 
 # CA2243: Attribute string literals should parse correctly
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2243
@@ -1154,7 +1166,8 @@ dotnet_diagnostic.CA2258.severity = warning
 # CA2259: 'ThreadStatic' only affects static fields
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2259
 # Enabled: True, Severity: warning
-dotnet_diagnostic.CA2259.severity = warning
+# Duplicate of MA0033 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2259.severity = none
 
 # CA2260: Use correct type parameter
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2260
@@ -1179,7 +1192,8 @@ dotnet_diagnostic.CA2263.severity = suggestion
 # CA2264: Do not pass a non-nullable value to 'ArgumentNullException.ThrowIfNull'
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2264
 # Enabled: True, Severity: warning
-dotnet_diagnostic.CA2264.severity = warning
+# Duplicate of MA0131 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2264.severity = none
 
 # CA2265: Do not compare Span<T> to 'null' or 'default'
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2265
