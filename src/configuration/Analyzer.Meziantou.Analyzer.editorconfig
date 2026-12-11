@@ -1219,3 +1219,18 @@ dotnet_diagnostic.MA0244.severity = warning
 # Enabled: False, Severity: suggestion
 dotnet_diagnostic.MA0245.severity = none
 
+# MA0246: Conditional nullable attribute requires a member that returns bool
+# Help link: https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0246.md
+# Enabled: True, Severity: warning
+dotnet_diagnostic.MA0246.severity = warning
+
+# MA0247: MemberNotNull attribute has no effect
+# Help link: https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0247.md
+# Enabled: True, Severity: warning
+dotnet_diagnostic.MA0247.severity = warning
+
+# MA0248: DoesNotReturnIf attribute requires a bool parameter
+# Help link: https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0248.md
+# Enabled: True, Severity: warning
+dotnet_diagnostic.MA0248.severity = warning
+
