@@ -273,7 +273,8 @@ dotnet_diagnostic.CA1305.severity = none
 # CA1307: Specify StringComparison for clarity
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1307
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA1307.severity = warning
+# Duplicate of MA0001 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1307.severity = none
 
 # CA1308: Normalize strings to uppercase
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1308
@@ -288,7 +289,8 @@ dotnet_diagnostic.CA1309.severity = warning
 # CA1310: Specify StringComparison for correctness
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1310
 # Enabled: True, Severity: silent
-dotnet_diagnostic.CA1310.severity = warning
+# Duplicate of MA0074 (Meziantou.Analyzer)
+dotnet_diagnostic.CA1310.severity = none
 
 # CA1311: Specify a culture or use an invariant version
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1311
@@ -921,7 +923,8 @@ dotnet_diagnostic.CA2024.severity = warning
 # CA2025: Do not pass 'IDisposable' instances into unawaited tasks
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2025
 # Enabled: False, Severity: warning
-dotnet_diagnostic.CA2025.severity = warning
+# Duplicate of MA0100 (Meziantou.Analyzer)
+dotnet_diagnostic.CA2025.severity = none
 
 # CA2026: Prefer JsonElement.Parse over JsonDocument.Parse().RootElement
 # Help link: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2026
