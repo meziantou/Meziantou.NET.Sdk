@@ -1348,7 +1348,7 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     public async Task NuGetAuditIsReportedAsErrorOnGitHubActions()
     {
         await using var project = CreateProjectBuilder();
-        project.AddCsprojFile(nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.4")]);
+        project.AddCsprojFile(nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.3")]);
         project.AddFile("Program.cs", """System.Console.WriteLine();""");
         var data = await project.BuildAndGetOutput(environmentVariables: [.. project.GitHubEnvironmentVariables]);
         Assert.True(data.OutputContains("error NU1903", StringComparison.Ordinal));
@@ -1359,7 +1359,7 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     public async Task NuGetAuditIsReportedAsWarning()
     {
         await using var project = CreateProjectBuilder();
-        project.AddCsprojFile(nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.4")]);
+        project.AddCsprojFile(nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.3")]);
         project.AddFile("Program.cs", """System.Console.WriteLine();""");
         var data = await project.BuildAndGetOutput();
         Assert.True(data.OutputContains("warning NU1903", StringComparison.Ordinal));
@@ -3357,7 +3357,7 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     {
         await using var project = CreateProjectBuilder();
         project.AddCsprojFile(
-            nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.4")],
+            nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.3")],
             properties: [("NOWARN", "$(NOWARN);NU1510")]);
 
         project.AddFile("Program.cs", """
@@ -3373,7 +3373,7 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     {
         await using var project = CreateProjectBuilder();
         project.AddCsprojFile(
-            nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.4")],
+            nuGetPackages: [new NuGetReference("System.Net.Http", "4.3.3")],
             additionalProjectElements: [new XElement("ItemGroup", new XElement("NuGetAuditSuppress", new XAttribute("Include", "https://github.com/advisories/GHSA-7jgj-8wvc-jh57")))],
             properties: [("NOWARN", "$(NOWARN);NU1510")]);
 
