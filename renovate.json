@@ -32,6 +32,19 @@
   ],
   "packageRules": [
     {
+      "description": "The NuGet audit tests need a version with a known vulnerability (GHSA-7jgj-8wvc-jh57)",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "tests/Meziantou.Sdk.Tests/SdkTests.cs"
+      ],
+      "matchPackageNames": [
+        "System.Net.Http"
+      ],
+      "enabled": false
+    },
+    {
       "matchManagers": [
         "custom.regex"
       ],
