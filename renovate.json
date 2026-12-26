@@ -36,6 +36,9 @@
       "matchManagers": [
         "custom.regex"
       ],
+      "matchFileNames": [
+        "tests/Meziantou.Sdk.Tests/SdkTests.cs"
+      ],
       "matchPackageNames": [
         "System.Net.Http"
       ],
