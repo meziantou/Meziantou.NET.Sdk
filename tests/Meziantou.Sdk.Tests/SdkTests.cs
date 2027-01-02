@@ -35,7 +35,7 @@ public abstract class SdkTests(PackageFixture fixture, ITestOutputHelper testOut
     ];
     private static readonly NuGetReference[] CsWin32References =
     [
-        new NuGetReference("Microsoft.Windows.CsWin32", "0.3.371"),
+        new NuGetReference("Microsoft.Windows.CsWin32", "0.3.382"),
     ];
 
     private ProjectBuilder CreateProjectBuilder(string defaultSdkName = SdkName)
